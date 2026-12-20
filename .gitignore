@@ -1,0 +1,4 @@
+# Modell-Cache: wird von hand_b_cache.py neu gebaut (ca. 3 min)
+export/cache_b/
+__pycache__/
+*.pyc

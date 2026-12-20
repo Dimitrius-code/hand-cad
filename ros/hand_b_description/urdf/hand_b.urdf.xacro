@@ -1,0 +1,451 @@
+<?xml version="1.0"?>
+<!-- generiert von hand-cad/hand_b_urdf.py, nicht von Hand aendern. Einheiten m, kg, rad. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hand_b">
+  <!-- Anbau an den RoArm: parent = Link am Roll-Abtrieb, xyz/rpy so, dass X der Hand auf der Roll-Achse nach aussen zeigt
+       und der Ursprung in der Hornmitte liegt (Linkname und Lage im RoArm-URDF von Waveshare pruefen: MESSEN). -->
+  <xacro:macro name="hand_b" params="prefix parent *origin">
+    <joint name="${prefix}hand_flansch" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}hand_basis"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+  <material name="weiss"><color rgba="0.90 0.91 0.92 1"/></material>
+  <material name="schwarz"><color rgba="0.08 0.08 0.09 1"/></material>
+  <material name="orange"><color rgba="1.0 0.45 0.05 1"/></material>
+  <link name="${prefix}hand_basis">
+    <inertial>
+      <origin xyz="0.0577889363 0.00315430836 -0.00172108061" rpy="0 0 0"/>
+      <mass value="0.159727"/>
+      <inertia ixx="8.15489e-05" ixy="1.03892e-05" ixz="-2.70206e-06" iyy="9.67464e-05" iyz="3.42874e-06" izz="0.000155573"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/schale_unten.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="weiss"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/schale_unten.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/deckel.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="weiss"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/deckel.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/daumen_bock.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="weiss"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/daumen_bock.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/akzent_streifen.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/akzent_ring.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+  <link name="${prefix}zeige_0">
+    <inertial>
+      <origin xyz="0.0169329409 -3.84486637e-05 0.0007840342" rpy="0 0 0"/>
+      <mass value="0.00423178"/>
+      <inertia ixx="1.28725e-07" ixy="1.95037e-10" ixz="-2.41274e-08" iyy="6.35783e-07" iyz="-1.27564e-10" izz="6.20067e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_zeige_0.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_zeige_0.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}zeige_1">
+    <inertial>
+      <origin xyz="0.0109595814 -2.73399445e-05 0.00114776158" rpy="0 0 0"/>
+      <mass value="0.00213666"/>
+      <inertia ixx="5.44373e-08" ixy="3.17759e-11" ixz="-1.23952e-08" iyy="2.15756e-07" iyz="-6.7048e-11" izz="2.10712e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_zeige_1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_zeige_1.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}zeige_2">
+    <inertial>
+      <origin xyz="0.00601943997 3.76591298e-05 0.000395022259" rpy="0 0 0"/>
+      <mass value="0.00157517"/>
+      <inertia ixx="2.61467e-08" ixy="-2.23135e-10" ixz="-1.49357e-09" iyy="8.59862e-08" iyz="-5.6878e-11" izz="7.62118e-08"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_zeige_2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_zeige_2.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/pad_zeige.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/pad_zeige.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}mittel_0">
+    <inertial>
+      <origin xyz="0.0184390314 2.46577936e-06 0.000697988599" rpy="0 0 0"/>
+      <mass value="0.00470834"/>
+      <inertia ixx="1.45124e-07" ixy="-2.15438e-10" ixz="-2.6242e-08" iyy="7.74384e-07" iyz="8.10273e-12" izz="7.5631e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_mittel_0.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_mittel_0.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}mittel_1">
+    <inertial>
+      <origin xyz="0.0124702813 4.45033202e-06 0.00106497875" rpy="0 0 0"/>
+      <mass value="0.00246869"/>
+      <inertia ixx="6.24564e-08" ixy="-1.26624e-10" ixz="-1.43195e-08" iyy="2.75264e-07" iyz="1.16999e-11" izz="2.70645e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_mittel_1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_mittel_1.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}mittel_2">
+    <inertial>
+      <origin xyz="0.00673270502 8.51024342e-05 0.000424196669" rpy="0 0 0"/>
+      <mass value="0.00134162"/>
+      <inertia ixx="2.30256e-08" ixy="-4.56736e-10" ixz="-1.19884e-09" iyy="7.70409e-08" iyz="2.55058e-11" izz="6.89926e-08"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_mittel_2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_mittel_2.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}ring_0">
+    <inertial>
+      <origin xyz="0.0169481993 2.74035035e-06 0.000778829603" rpy="0 0 0"/>
+      <mass value="0.00426006"/>
+      <inertia ixx="1.29832e-07" ixy="-1.99014e-10" ixz="-2.40768e-08" iyy="6.37272e-07" iyz="9.0914e-12" izz="6.22619e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_ring_0.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_ring_0.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}ring_1">
+    <inertial>
+      <origin xyz="0.0114722131 4.9100626e-06 0.00112431168" rpy="0 0 0"/>
+      <mass value="0.00225168"/>
+      <inertia ixx="5.71932e-08" ixy="-1.16346e-10" ixz="-1.30058e-08" iyy="2.34423e-07" iyz="1.24298e-11" izz="2.29894e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_ring_1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_ring_1.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}ring_2">
+    <inertial>
+      <origin xyz="0.00609028989 7.40294583e-05 0.000427402895" rpy="0 0 0"/>
+      <mass value="0.00124722"/>
+      <inertia ixx="2.09933e-08" ixy="-3.85273e-10" ixz="-1.35179e-09" iyy="6.79055e-08" iyz="1.73727e-11" izz="6.01675e-08"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_ring_2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_ring_2.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}klein_0">
+    <inertial>
+      <origin xyz="0.0139399872 3.69213116e-06 0.00106172324" rpy="0 0 0"/>
+      <mass value="0.00295078"/>
+      <inertia ixx="7.95387e-08" ixy="-1.42238e-10" ixz="-1.61939e-08" iyy="3.54374e-07" iyz="1.15663e-11" izz="3.43214e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_klein_0.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_klein_0.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}klein_1">
+    <inertial>
+      <origin xyz="0.00953369634 6.32543364e-06 0.00110005592" rpy="0 0 0"/>
+      <mass value="0.00162382"/>
+      <inertia ixx="3.98139e-08" ixy="-7.66412e-11" ixz="-8.09307e-09" iyy="1.38577e-07" iyz="1.12986e-11" izz="1.30396e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_klein_1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_klein_1.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}klein_2">
+    <inertial>
+      <origin xyz="0.00515800865 5.96599973e-05 0.000425288344" rpy="0 0 0"/>
+      <mass value="0.000909978"/>
+      <inertia ixx="1.38524e-08" ixy="-2.38049e-10" ixz="-1.27868e-09" iyy="4.456e-08" iyz="3.50495e-12" izz="3.77384e-08"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_klein_2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_klein_2.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}daumen_0">
+    <inertial>
+      <origin xyz="0.014546208 -3.61988447e-05 0.000931777065" rpy="0 0 0"/>
+      <mass value="0.00393493"/>
+      <inertia ixx="1.26145e-07" ixy="2.31575e-10" ixz="-2.41768e-08" iyy="5.20329e-07" iyz="-1.32722e-10" izz="5.16896e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_daumen_0.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_daumen_0.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}daumen_1">
+    <inertial>
+      <origin xyz="0.0119504983 -3.22308032e-05 0.00108104181" rpy="0 0 0"/>
+      <mass value="0.0026689"/>
+      <inertia ixx="7.30551e-08" ixy="1.01257e-10" ixz="-1.68832e-08" iyy="2.9954e-07" iyz="-9.29924e-11" izz="2.99161e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_daumen_1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_daumen_1.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="${prefix}daumen_2">
+    <inertial>
+      <origin xyz="0.00756274052 5.75292485e-05 0.000371767898" rpy="0 0 0"/>
+      <mass value="0.00206289"/>
+      <inertia ixx="3.87196e-08" ixy="-3.99759e-10" ixz="-8.73237e-10" iyy="1.31392e-07" iyz="-2.80141e-11" izz="1.21645e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_daumen_2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/glied_daumen_2.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/pad_daumen.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="schwarz"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://hand_b_description/meshes/pad_daumen.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <joint name="${prefix}zeige_gelenk_0" type="revolute">
+    <parent link="${prefix}hand_basis"/>
+    <child link="${prefix}zeige_0"/>
+    <origin xyz="0.1058 0.0265 -0.003" rpy="0 -0 0.034906585"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.3962634" effort="0.2" velocity="5.0"/>
+  </joint>
+  <joint name="${prefix}zeige_gelenk_1" type="revolute">
+    <parent link="${prefix}zeige_0"/>
+    <child link="${prefix}zeige_1"/>
+    <origin xyz="0.034 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.57079633" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}zeige_gelenk_0" multiplier="1.125" offset="0"/>
+  </joint>
+  <joint name="${prefix}zeige_gelenk_2" type="revolute">
+    <parent link="${prefix}zeige_1"/>
+    <child link="${prefix}zeige_2"/>
+    <origin xyz="0.021 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.04719755" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}zeige_gelenk_0" multiplier="0.75" offset="0"/>
+  </joint>
+  <joint name="${prefix}mittel_gelenk_0" type="revolute">
+    <parent link="${prefix}hand_basis"/>
+    <child link="${prefix}mittel_0"/>
+    <origin xyz="0.1058 0.0088 -0.001" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.3962634" effort="0.2" velocity="5.0"/>
+  </joint>
+  <joint name="${prefix}mittel_gelenk_1" type="revolute">
+    <parent link="${prefix}mittel_0"/>
+    <child link="${prefix}mittel_1"/>
+    <origin xyz="0.037 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.57079633" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}mittel_gelenk_0" multiplier="1.125" offset="0"/>
+  </joint>
+  <joint name="${prefix}mittel_gelenk_2" type="revolute">
+    <parent link="${prefix}mittel_1"/>
+    <child link="${prefix}mittel_2"/>
+    <origin xyz="0.024 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.04719755" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}mittel_gelenk_0" multiplier="0.75" offset="0"/>
+  </joint>
+  <joint name="${prefix}ring_gelenk_0" type="revolute">
+    <parent link="${prefix}hand_basis"/>
+    <child link="${prefix}ring_0"/>
+    <origin xyz="0.1058 -0.0088 -0.001" rpy="0 0 -0.034906585"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.3962634" effort="0.2" velocity="5.0"/>
+  </joint>
+  <joint name="${prefix}ring_gelenk_1" type="revolute">
+    <parent link="${prefix}ring_0"/>
+    <child link="${prefix}ring_1"/>
+    <origin xyz="0.034 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.57079633" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}ring_gelenk_0" multiplier="1.125" offset="0"/>
+  </joint>
+  <joint name="${prefix}ring_gelenk_2" type="revolute">
+    <parent link="${prefix}ring_1"/>
+    <child link="${prefix}ring_2"/>
+    <origin xyz="0.022 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.04719755" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}ring_gelenk_0" multiplier="0.75" offset="0"/>
+  </joint>
+  <joint name="${prefix}klein_gelenk_0" type="revolute">
+    <parent link="${prefix}hand_basis"/>
+    <child link="${prefix}klein_0"/>
+    <origin xyz="0.1058 -0.026 -0.003" rpy="0 0 -0.0698131701"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.3962634" effort="0.2" velocity="5.0"/>
+  </joint>
+  <joint name="${prefix}klein_gelenk_1" type="revolute">
+    <parent link="${prefix}klein_0"/>
+    <child link="${prefix}klein_1"/>
+    <origin xyz="0.027 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.57079633" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}klein_gelenk_0" multiplier="1.125" offset="0"/>
+  </joint>
+  <joint name="${prefix}klein_gelenk_2" type="revolute">
+    <parent link="${prefix}klein_1"/>
+    <child link="${prefix}klein_2"/>
+    <origin xyz="0.017 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.04719755" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}klein_gelenk_0" multiplier="0.75" offset="0"/>
+  </joint>
+  <joint name="${prefix}daumen_gelenk_0" type="revolute">
+    <parent link="${prefix}hand_basis"/>
+    <child link="${prefix}daumen_0"/>
+    <origin xyz="0.066 0.014 -0.0255" rpy="2.0943951 0.698131701 -0.261799388"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.04719755" effort="0.2" velocity="5.0"/>
+  </joint>
+  <joint name="${prefix}daumen_gelenk_1" type="revolute">
+    <parent link="${prefix}daumen_0"/>
+    <child link="${prefix}daumen_1"/>
+    <origin xyz="0.03 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.959931089" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}daumen_gelenk_0" multiplier="0.916666667" offset="0"/>
+  </joint>
+  <joint name="${prefix}daumen_gelenk_2" type="revolute">
+    <parent link="${prefix}daumen_1"/>
+    <child link="${prefix}daumen_2"/>
+    <origin xyz="0.024 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.785398163" effort="0.2" velocity="5.0"/>
+    <mimic joint="${prefix}daumen_gelenk_0" multiplier="0.75" offset="0"/>
+  </joint>
+  <link name="${prefix}zeige_fsr"/>
+  <joint name="${prefix}zeige_fsr_fest" type="fixed">
+    <parent link="${prefix}zeige_2"/>
+    <child link="${prefix}zeige_fsr"/>
+    <origin xyz="0.0125 5.00000001e-11 -0.008" rpy="3.14159265 0 0"/>
+  </joint>
+  <link name="${prefix}daumen_fsr"/>
+  <joint name="${prefix}daumen_fsr_fest" type="fixed">
+    <parent link="${prefix}daumen_2"/>
+    <child link="${prefix}daumen_fsr"/>
+    <origin xyz="0.0154999999 5.00000001e-11 -0.008" rpy="3.14159265 0 0"/>
+  </joint>
+  </xacro:macro>
+  <!-- allein anzeigen: xacro hand_b.urdf.xacro einzeln:=true -->
+  <xacro:arg name="einzeln" default="false"/>
+  <xacro:if value="$(arg einzeln)">
+    <link name="welt"/>
+    <xacro:hand_b prefix="" parent="welt"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:hand_b>
+  </xacro:if>
+</robot>

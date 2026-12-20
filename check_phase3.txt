@@ -1,0 +1,10 @@
+ok     anzahl_stl                       23 Dateien, CAD 23 Druckteile
+ok     dicht_und_mannigfaltig           alle
+ok     volumen_wie_cad_1%               alle
+ok     auf_platte_und_passt_220x220x250 alle
+ok     auflage_min_30mm2                min 63 mm2 (glied_klein_2)
+ok     ohne_stuetzen_ueberhang_mm2      <= 25.0 bei Deckel und Rollen
+ok     stiftlaenge_passt                alle
+info   zeit_s                           15.3
+alles_ok: True 
+exit 0

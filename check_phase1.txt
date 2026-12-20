@@ -1,0 +1,14 @@
+ok     gueltig                  alle
+ok     ein_koerper_je_druckteil {'schale_unten': 1, 'deckel': 1, 'rolle_zeige': 1, 'rolle_mittel': 1, 'rolle_ring': 1, 'rolle_klein': 1, 'rolle_daumen': 1}
+ok     flansch_auf_horn_mm      -0.0
+ok     luft_zur_gabel_mm        1.3
+ok     mittelschraube_kopf      Loch 11.0 fuer Kopf 5.5, Platte 3.5 fuer 2.8
+ok     flanschschraube          M3 x 6: 2.5 mm im Horn (Gewinde 2.5)
+ok     kollisionen_mm3          keine
+ok     ragt_aus_der_hand_mm3    nichts
+ok     rollen_luft_mm           1.34
+ok     wand_min_mm              2.6
+ok     gewicht_g                124 Handflaeche + 48 Finger = 172 (max 200)
+info   moment_flansch_Nmm       117
+info   zeit_s                   16.7
+alles_ok: True 

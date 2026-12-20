@@ -1,0 +1,22 @@
+ok     phase1_checks              alle ok (Sehnenloecher an neuer Fingerlage)
+info   zeit_phase1_s              9.0
+ok     beugeanschlag_grad         {'zeige_0': 107.5, 'zeige_1': 132.8, 'zeige_2': 132.8, 'daumen_0': 66.9, 'daumen_1': 125.9, 'daumen_2': 125.9}
+ok     kollisionen_bewegung_mm3   keine (0, 50, 100 %)
+info   zeit_bewegung_s            71.4
+ok     sehnenweg_mm               18.1 gebraucht, Rolle 20.4 (180 Grad, Rille r 6.5)
+ok     sehne_knick_grad_verlust_% {'zeige': (22.7, 5.8), 'mittel': (18.9, 4.8), 'ring': (33.2, 8.3), 'klein': (16.8, 4.3), 'daumen': (18.0, 4.6)}
+ok     sehne_luft_1mm             {'zeige': '>= 1 mm', 'mittel': '>= 1 mm', 'ring': '>= 1 mm', 'klein': '>= 1 mm', 'daumen': '>= 1 mm'}
+ok     sehne_durch_wand_frei_mm3  {'zeige': 0, 'mittel': 0, 'ring': 0, 'klein': 0, 'daumen': 0}
+ok     boecke_frei                frei
+info   sehnenkraft_N              33
+info   kuppenkraft_N_ca           2.1
+info   zeit_sehne_s               14.8
+ok     spitzgriff                 Abstand 0.0 mm bei Daumen 20%, Zeige 60%
+ok     zylindergriff_d32          {'zeige': ([0, 1, 2], [10, 73, 30]), 'mittel': ([0, 1, 2], [10, 82, 30]), 'ring': ([0, 1, 2], [10, 73, 32]), 'klein': ([0, 1, 2], [12, 45, 41])}
+info   zeit_griffe_s              73.9
+ok     gewicht_g                  178 (davon Finger 44), max 200
+ok     ein_koerper_je_druckteil   ja
+ok     gueltig                    alle
+info   zeit_gewicht_s             12.6
+alles_ok: True 
+exit 0

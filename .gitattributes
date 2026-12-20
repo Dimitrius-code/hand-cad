@@ -1,0 +1,6 @@
+*.sh text eol=lf
+ros/** text=auto eol=lf
+*.stl binary
+*.png binary
+*.tar.gz binary
+*.brep binary

@@ -4,6 +4,9 @@ Antworte auf Deutsch, erklaere kurz was und warum. Phasen einzeln, nach jeder Ph
 `../nova-cad` wird nur gelesen (arm_gelenke.py, studio.py, export/cache_arm, assets/arm.brep), nie geaendert.
 Python: `../nova-cad/.venv/Scripts/python.exe`. Jeder Check unter 60 s, mit Gegenprobe, Exit 1 bei Fehler.
 
+## Git
+Privates Repo https://github.com/Dimitrius-code/hand-cad (Branch main), gh-CLI unter C:\Program Files\GitHub CLI\gh.exe. Cache export/cache_b ist ignoriert.
+
 ## Dateien
 - `hand_konzepte.py` – 3 Optik-Konzepte (A Anthro, B Power-Pack, C Flex). Dimitri hat **A** gewaehlt.
 - `hand_a.py` – Konzept A, Masse in `C`, Teile in `teile(C)`. `hand_a_check.py [gegenprobe]`, `hand_a_bild.py [explosion|arm]`.

@@ -2,3 +2,5 @@
 export/cache_b/
 __pycache__/
 *.pyc
+# Cache Hand C Phase 2: hand_c2.py baut neu, wenn sich hand_c/c1/c2 aendern
+export/cache_c2/
